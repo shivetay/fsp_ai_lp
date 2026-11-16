@@ -124,7 +124,7 @@ export const industries = [
   { slug: "biura-rachunkowe", name: "Biura rachunkowe", example: "odczyt faktur, zbieranie dokumentów od klientów" },
   { slug: "nieruchomosci", name: "Nieruchomości", example: "opisy ofert, obsługa zapytań, umawianie prezentacji" },
   { slug: "warsztaty", name: "Warsztaty i serwisy", example: "przyjęcia zleceń, statusy napraw, przypomnienia o przeglądach" },
-  { slug: "firmy-budowlane", name: "Firmy budowlane i remontowe", example: "wyceny, harmonogramy, dokumentacja zdjęciowa" },
+  { slug: "firmy-budowlane", name: "Firmy budowlane i remontowe", example: "wyceny i oferty, zapytania, faktury, raporty z budowy, harmonogram ekip" },
   { slug: "sklepy", name: "Sklepy lokalne i e-commerce", example: "opisy produktów, obsługa klienta, zamówienia" },
   { slug: "szkoly-i-kursy", name: "Szkoły i kursy", example: "zapisy, płatności, materiały i komunikacja z kursantami" },
 ];

@@ -23,7 +23,7 @@ export type IndustryPage = {
   h1: string;
   intro: string;
   problems: string[];
-  automations: { title: string; text: string }[];
+  automations: { title: string; text: string; start?: boolean }[]; // start: dobry pierwszy krok
   scenario: { text: string; hours: number };
   faq: Faq[];
 };
@@ -296,26 +296,36 @@ export const industryPages: IndustryPage[] = [
     name: "Firmy budowlane i remontowe",
     title: "Automatyzacja i AI dla firm budowlanych i remontowych | Wrocław",
     description:
-      "Szybkie wyceny z formularza, harmonogramy, dokumentacja zdjęciowa i obsługa zapytań dla firm budowlanych i remontowych we Wrocławiu i na Dolnym Śląsku.",
+      "Wyceny i oferty z cennika, obsługa zapytań, odczyt faktur, raporty z budowy, harmonogram ekip, zamówienia materiałów i kontrola budżetu dla firm budowlanych i remontowych we Wrocławiu i na Dolnym Śląsku.",
     h1: "Automatyzacja i AI dla firm budowlanych i remontowych we Wrocławiu",
     intro:
-      "Właściciel firmy remontowej w dzień jest na budowie, a wieczorem odpisuje na zapytania i liczy wyceny. Część tej pracy mogą przejąć automaty, a klient dostanie odpowiedź szybciej niż od konkurencji.",
+      "Właściciel firmy budowlanej w dzień jest na budowie, a wieczorem odpisuje na zapytania, liczy wyceny i przegląda faktury. Część tej pracy mogą przejąć automaty. Najczęściej zaczynamy od wycen, zapytań albo faktur, bo tam efekt widać najszybciej.",
     problems: [
       "Zapytania czekają do wieczora, a klient w tym czasie pyta konkurencję",
-      "Wyceny liczone ręcznie, często po godzinach",
-      "Zdjęcia i notatki z budowy rozproszone w telefonie",
-      "Klienci dopytują o postęp prac",
+      "Wyceny i oferty liczone ręcznie, często po godzinach",
+      "Faktury od dostawców trzeba ręcznie przypisać do budowy",
+      "Notatki i zdjęcia z budowy rozproszone w telefonie",
+      "Trudno na bieżąco sprawdzić, czy budowa mieści się w budżecie",
+      "Terminy szkoleń, badań i przeglądów sprzętu łatwo przegapić",
     ],
     automations: [
-      { title: "Wstępna wycena z formularza", text: "Klient podaje metraż i zakres, a AI przygotowuje widełki cenowe według Twojego cennika." },
-      { title: "Zapytania pod kontrolą", text: "Każde zapytanie trafia na listę z priorytetem i przypomnieniem o odpowiedzi." },
-      { title: "Dokumentacja zdjęciowa", text: "Zdjęcia z telefonu trafiają do folderu zlecenia z datą i opisem." },
-      { title: "Raport dla klienta", text: "Cotygodniowe podsumowanie postępu prac wysyłane automatycznie." },
+      { title: "Wyceny i oferty", text: "AI czyta zapytanie lub projekt, wyciąga ilości i przygotowuje kosztorys oraz ofertę według Twojego cennika. Ty sprawdzasz i wysyłasz.", start: true },
+      { title: "Obsługa zapytań", text: "Zapytania z formularza, maila i Messengera trafiają do CRM. Klient od razu dostaje odpowiedź i propozycję terminu oględzin.", start: true },
+      { title: "Dokumenty kosztowe", text: "Faktury od dostawców są odczytywane automatycznie, przypisywane do budowy i przekazywane do księgowości lub KSeF.", start: true },
+      { title: "Raporty z budowy", text: "Notatki głosowe i zdjęcia z telefonu zamieniają się w dziennik prac i krótki raport dla inwestora." },
+      { title: "Harmonogram i ekipy", text: "Przypomnienia SMS lub WhatsApp o terminach, dostawach i odbiorach. Alert, gdy etap się opóźnia." },
+      { title: "Zamówienia materiałów", text: "Jedno zapytanie ofertowe trafia do kilku hurtowni naraz, a odpowiedzi są zestawione w tabeli do porównania." },
+      { title: "Kontrola budżetu", text: "Zestawienie plan kontra wykonanie dla każdej budowy, z powiadomieniem, gdy koszty przekraczają założenia." },
+      { title: "Przetargi", text: "Codzienne sprawdzanie portali przetargowych i krótkie podsumowanie ogłoszeń, które pasują do Twojego profilu." },
+      { title: "Odbiory i serwis", text: "Po odbiorze klient dostaje prośbę o opinię Google, a zgłoszenia gwarancyjne trafiają na listę z terminem reakcji." },
+      { title: "Dokumentacja i BHP", text: "Przypomnienia o terminach szkoleń, badań lekarskich i przeglądów sprzętu, zanim upłyną." },
     ],
-    scenario: { text: "Właściciel spędza wieczorami ok. 1,5 godziny na wycenach i odpisywaniu.", hours: 30 },
+    scenario: { text: "Właściciel spędza wieczorami ok. 1,5 godziny na wycenach, odpisywaniu na zapytania i porządkowaniu faktur.", hours: 30 },
     faq: [
-      { q: "Czy automatyczna wycena nie będzie zbyt niedokładna?", a: "To wstępne widełki, nie oferta. Pozwalają szybko odpowiedzieć klientowi i odsiać zapytania spoza budżetu. Dokładną wycenę robisz po oględzinach." },
-      { q: "Czy to zadziała na telefonie?", a: "Tak. Większość rozwiązań projektuję tak, żeby obsługiwać je z telefonu, bez siedzenia przy komputerze." },
+      { q: "Czy automatyczna wycena nie będzie zbyt niedokładna?", a: "To pierwsza wersja kosztorysu, nie gotowa oferta. Pozwala szybko odpowiedzieć klientowi i odsiać zapytania spoza budżetu. Ostateczną cenę ustalasz Ty, zwykle po oględzinach." },
+      { q: "Od czego najlepiej zacząć?", a: "Od jednego z trzech obszarów: wycen, obsługi zapytań albo odczytu faktur. Dają najszybszy efekt i nie wymagają zmiany programów, których używasz." },
+      { q: "Czy to zadziała z KSeF i moim programem księgowym?", a: "Odczytane dane z faktur mogą trafić do arkusza, programu księgowego lub KSeF, o ile program ma import albo API. Sprawdzę to na bezpłatnej konsultacji." },
+      { q: "Czy to zadziała na telefonie?", a: "Tak. Notatki, zdjęcia i powiadomienia obsługujesz z telefonu, bez siedzenia przy komputerze." },
     ],
   },
   {

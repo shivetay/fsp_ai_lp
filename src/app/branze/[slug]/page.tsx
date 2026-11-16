@@ -58,7 +58,12 @@ export default async function IndustryPage({ params }: Props) {
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {page.automations.map((a) => (
                 <Card key={a.title} className="bg-background p-5">
-                  <h3 className="font-semibold">{a.title}</h3>
+                  <h3 className="flex flex-wrap items-center gap-2 font-semibold">
+                    {a.title}
+                    {a.start && (
+                      <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">dobry start</span>
+                    )}
+                  </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{a.text}</p>
                 </Card>
               ))}
